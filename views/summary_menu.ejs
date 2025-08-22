@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Tracker - Резиме</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+  <h1>Резиме</h1>
+  <h3>Разлики Конобари</h3>
+  <form action="/report-waiter-diffs" method="POST">
+    <div class="mb-3">
+      <label>Датум од:</label>
+      <input type="date" name="startDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Датум до:</label>
+      <input type="date" name="endDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Конобари (избери еден или повеќе):</label>
+      <select name="waiters" class="form-select" multiple id="waiters-select">
+        <% waiters.forEach(w => { %>
+          <option value="<%= w.name %>"><%= w.name %></option>
+        <% }); %>
+      </select>
+      <button type="button" class="btn btn-sm btn-secondary mt-2" onclick="selectAllWaiters()">Сите</button>
+    </div>
+    <button type="submit" class="btn btn-primary w-100 mb-4">Прикажи</button>
+  </form>
+
+  <h3>Сметки/Частено</h3>
+  <form action="/report-comps" method="POST">
+    <div class="mb-3">
+      <label>Датум од:</label>
+      <input type="date" name="startDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Датум до:</label>
+      <input type="date" name="endDate" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-secondary w-100 mb-4">Прикажи</button>
+  </form>
+
+  <h3>Сметки/Трошоци</h3>
+  <form action="/report-expenses" method="POST">
+    <div class="mb-3">
+      <label>Датум од:</label>
+      <input type="date" name="startDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Датум до:</label>
+      <input type="date" name="endDate" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-info w-100 mb-4">Прикажи</button>
+  </form>
+
+  <h3>Кеш Пари</h3>
+  <form action="/report-cash" method="POST">
+    <div class="mb-3">
+      <label>Датум од:</label>
+      <input type="date" name="startDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Датум до:</label>
+      <input type="date" name="endDate" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-success w-100 mb-4">Прикажи</button>
+  </form>
+
+  <h3>Вкупно Промет</h3>
+  <form action="/report-total" method="POST">
+    <div class="mb-3">
+      <label>Датум од:</label>
+      <input type="date" name="startDate" class="form-control">
+    </div>
+    <div class="mb-3">
+      <label>Датум до:</label>
+      <input type="date" name="endDate" class="form-control">
+    </div>
+    <button type="submit" class="btn btn-warning w-100 mb-4">Прикажи</button>
+  </form>
+
+  <a href="/" class="btn btn-dark">Назад</a>
+  <script>
+    function selectAllWaiters() {
+      const select = document.getElementById('waiters-select');
+      for (let option of select.options) {
+        option.selected = true;
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bar Tracker - Список</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="container mt-5">
+  <h1>Список</h1>
+  <form action="/list" method="GET" class="mb-4">
+    <div class="row">
+      <div class="col">
+        <label>Датум од:</label>
+        <input type="date" name="startDate" class="form-control">
+      </div>
+      <div class="col">
+        <label>Датум до:</label>
+        <input type="date" name="endDate" class="form-control">
+      </div>
+      <div class="col">
+        <label>Конобар:</label>
+        <select name="waiter" class="form-select">
+          <option value="">Сите</option>
+          <% waiters.forEach(w => { %>
+            <option value="<%= w.name %>"><%= w.name %></option>
+          <% }); %>
+        </select>
+      </div>
+      <div class="col mt-4">
+        <button type="submit" class="btn btn-primary">Филтер</button>
+      </div>
+    </div>
+  </form>
+  <table class="table table-striped">
+    <thead>
+      <tr>
+        <th>Датум</th>
+        <th>Конобар</th>
+        <th>Промет по програма (MKD)</th>
+        <th>Картичка слипови</th>
+        <th>Сметки/Частено</th>
+        <th>Сметки/трошоци</th>
+        <th>Дедукции (MKD)</th>
+        <th>Очекувани пари (MKD)</th>
+        <th>Кеш Пари (MKD)</th>
+        <th>Разлика (MKD)</th>
+        <th>Дел од Деспот</th>
+        <th>Дел од Леон</th>
+        <th>Внесено од</th>
+        <th>Белешки</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% entries.forEach(e => { %>
+        <tr>
+          <td><%= e.date %></td>
+          <td><%= e.waiter %></td>
+          <td><%= e.pos_sales %></td>
+          <td><%= e.card_sum %> <small>(детали: <%= e.card_items.map(i => i.amount + ' ' + i.desc).join(', ') %>)</small></td>
+          <td><%= e.comp_sum %> <small>(детали: <%= e.comp_items.map(i => i.amount + ' ' + i.desc).join(', ') %>)</small></td>
+          <td><%= e.expense_sum %> <small>(детали: <%= e.expense_items.map(i => i.amount + ' ' + i.desc).join(', ') %>)</small></td>
+          <td><%= e.deductions %></td>
+          <td><%= e.expected_cash %></td>
+          <td><%= e.actual_cash %></td>
+          <td><%= e.difference %> (<%= e.difference < 0 ? 'Минус' : e.difference > 0 ? 'Плус' : 'ОК' %>)</td>
+          <td><%= e.despot_share %></td>
+          <td><%= e.leon_share %></td>
+          <td><%= e.created_by %></td>
+          <td><%= e.notes %></td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+  <h2>Вкупно за периодот (MKD)</h2>
+  <ul>
+    <li>Промет по програма: <%= totals.pos_sales %></li>
+    <li>Картичка слипови: <%= totals.card_sum %></li>
+    <li>Сметки/Частено: <%= totals.comp_sum %></li>
+    <li>Сметки/трошоци: <%= totals.expense_sum %></li>
+    <li>Кеш Пари: <%= totals.actual_cash %></li>
+    <li>Делови од Деспот: <%= totals.despot_shares %></li>
+    <li>Делови од Леон: <%= totals.leon_shares %></li>
+    <li>Разлика по конобари:
+      <ul>
+        <% Object.keys(totals.waiter_diffs).forEach(w => { %>
+          <li><%= w %>: <%= totals.waiter_diffs[w] %> (<%= totals.waiter_diffs[w] < 0 ? 'Минус' : 'Плус' %>)</li>
+        <% }); %>
+      </ul>
+    </li>
+  </ul>
+  <a href="/export-csv?type=list" class="btn btn-info">Извези CSV</a>
+  <a href="/" class="btn btn-secondary">Назад</a>
+  <a href="/manage-waiters" class="btn btn-secondary">Управување со Конобари</a>
+</body>
+</html>
